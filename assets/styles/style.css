@@ -67,3 +67,4 @@ hr::after { content: "* * *"; }
 
 article > h1 { margin-top: 1.5rem; }
 .contact .muted { display: inline-block; width: 9ch; }
+.pager { display: flex; gap: 2ch; }
