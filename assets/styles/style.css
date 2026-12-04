@@ -1,76 +1,69 @@
 @font-face {
-    font-family: 'JetBrainsMono';
-    src: url(../fonts/JetBrainsMono-Regular.woff2);
-    font-weight: 400;
-    font-style: normal;
+  font-family: "JetBrains Mono";
+  src: url(../fonts/JetBrainsMono-Regular.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
 }
 
-html, body {
-    height: 100%;
+:root {
+  --bg: #26272b;
+  --fg: #d3cfc5;
+  --bright: #f1ede3;
+  --muted: #9a978f;
+  --accent: #7fa7e8;
+  --code-bg: #303136;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.7 "JetBrains Mono", ui-monospace, monospace;
 }
 
 body {
-    margin: 0;
-    color: #95979F;
-    background-color: #0c0e14;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23586ca8' fill-opacity='0.12'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    font-family: 'JetBrainsMono';
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
 }
 
-h1 {
-    margin-bottom: 1rem;
-    color: #fff;
-}
+header nav { margin-bottom: 3rem; }
 
-p {
-    margin-bottom: 2rem;
-}
+a { color: var(--accent); text-decoration: underline dotted; text-underline-offset: 3px; }
+a:hover { color: var(--bright); }
 
-.flex-container {
-    height: 100%;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+h1, h2, h3, h4 { color: var(--bright); font-size: 1rem; font-weight: 400; margin: 2.5rem 0 1rem; }
 
-.flex-item {
-    padding: 3rem;
-    text-align: center;
-    background-color: #191c24;
-    border-radius: 1rem;
+/* plain-text style underlines: h1 gets ===, h2 gets --- */
+h1, h2 { display: grid; width: fit-content; }
+h1::after, h2::after {
+  width: 0;
+  min-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--muted);
 }
+h1::after { content: "=================================================================================================="; }
+h2::after { content: "--------------------------------------------------------------------------------------------------"; }
+h3::before { content: "### "; color: var(--muted); }
+h4::before { content: "#### "; color: var(--muted); }
 
-.flex-item::before {
-    content: "";
-    height: 5rem;
-    width: 5rem;
-    border-radius: 3rem;
-    background-color: #2D313D;
-    background-image: url('/assets/img/james.jpg');
-    display: block;
-    margin: 0 auto;
-    margin-top: -5.5rem;
-    background-size: cover;
-    background-position: center;
-}
+.muted { color: var(--muted); }
 
-.hl {
-    color: #3767CE;
-}
+ul.posts { list-style: none; padding: 0; }
+ul.posts li { margin: .25rem 0; }
 
-.link a {
-    text-decoration: none;
-    color: #95979F;
-    border-bottom: 2px dotted;
-    font-weight: bold;
-}
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--muted); }
 
-.link a:hover {
-    color: #3767CE;
-}
+code { background: var(--code-bg); padding: .1em .3em; border-radius: 3px; }
+pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; border-radius: 4px; }
+pre code { padding: 0; background: none; }
 
-.dot::before {
-    content: " • ";
-}
+img { max-width: 100%; height: auto; }
+
+hr { border: 0; color: var(--muted); text-align: center; }
+hr::after { content: "* * *"; }
+
+article > h1 { margin-top: 1.5rem; }
+.contact .muted { display: inline-block; width: 9ch; }

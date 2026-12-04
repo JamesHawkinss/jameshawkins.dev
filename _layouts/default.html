@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {% seo title=false %}
+  <meta name="theme-color" content="#26272b">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/logo.png">
+  <link rel="stylesheet" href="/assets/styles/style.css">
+</head>
+<body>
+  <header>
+    <nav><a href="/">home</a> • <a href="/posts/">posts</a> • <a href="/contact/">contact</a></nav>
+  </header>
+  <main>
+{{ content }}
+  </main>
+</body>
+</html>

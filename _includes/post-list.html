@@ -1,0 +1,8 @@
+{%- assign n = include.limit | default: 9999 -%}
+<ul class="posts">
+{%- for post in include.posts limit: n %}
+  <li><span class="muted">{{ post.date | date: "%Y-%m-%d" }}</span> <a href="{{ post.url }}">{{ post.title }}</a></li>
+{%- else %}
+  <li class="muted">nothing here yet.</li>
+{%- endfor %}
+</ul>

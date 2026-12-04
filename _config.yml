@@ -1,0 +1,22 @@
+title: james hawkins
+description: senior systems administrator @ shockbyte
+url: https://jameshawkins.dev
+author: james hawkins
+lang: en_GB
+twitter:
+  card: summary
+permalink: /posts/:title/
+markdown: kramdown
+highlighter: rouge
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default, image: /assets/img/logo.png }
+  - scope: { type: posts }
+    values: { layout: post }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]
