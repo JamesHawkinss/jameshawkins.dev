@@ -10,7 +10,8 @@ layout: default
 {%- for show in shows %}
   <a class="show" href="{{ show.url }}">
     {%- if show.image and show.image != site.default_image %}
-    <img src="{{ show.image }}" alt="{{ show.title }}" loading="lazy">
+    {%- assign cover = show.gallery | where: "src", show.image | first %}
+    <img src="{{ show.image }}" alt="{{ show.title }}"{% if cover.focus %} style="object-position: {{ cover.focus }}"{% endif %} loading="lazy">
     {%- else %}
     <span class="show-placeholder" aria-hidden="true">{{ show.title }}</span>
     {%- endif %}

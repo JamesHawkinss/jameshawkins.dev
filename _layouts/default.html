@@ -4,7 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  {% seo title=false %}
+  {%- capture seo %}{% seo title=false %}{% endcapture %}
+  {%- if page.collection == "theatre" and page.year %}
+  {%- comment %} shows have no real date, so seo-tag uses the build time; swap in year/month {% endcomment %}
+  {%- assign built = page.date | date_to_xmlschema %}
+  {%- assign mm = page.month | default: 1 | prepend: "0" | slice: -2, 2 %}
+  {%- assign shown = page.year | append: "-" | append: mm | append: "-01T00:00:00+00:00" %}
+  {%- assign seo = seo | replace: built, shown %}
+  {%- endif %}
+  {%- if page.share_title %}
+  {%- assign t = page.title | escape %}
+  {%- assign st = page.share_title | escape %}
+  {%- capture og_old %}property="og:title" content="{{ t }}"{% endcapture %}
+  {%- capture og_new %}property="og:title" content="{{ st }}"{% endcapture %}
+  {%- capture tw_old %}property="twitter:title" content="{{ t }}"{% endcapture %}
+  {%- capture tw_new %}property="twitter:title" content="{{ st }}"{% endcapture %}
+  {%- assign seo = seo | replace: og_old, og_new | replace: tw_old, tw_new %}
+  {%- endif %}
+  {{ seo }}
   <meta name="theme-color" content="#26272b">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/logo.png">

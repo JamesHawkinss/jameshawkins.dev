@@ -4,8 +4,6 @@ url: https://jameshawkins.dev
 author: james hawkins
 lang: en_GB
 default_image: /assets/img/logo.png   # keep in sync with defaults below
-twitter:
-  card: summary
 permalink: /posts/:title/
 markdown: kramdown
 highlighter: rouge
@@ -17,11 +15,11 @@ collections:
 
 defaults:
   - scope: { path: "" }
-    values: { layout: default, image: /assets/img/logo.png }
+    values: { layout: default, image: /assets/img/logo.png, twitter: { card: summary } }
   - scope: { type: posts }
     values: { layout: post }
   - scope: { type: theatre }
-    values: { layout: show }
+    values: { layout: show, seo: { type: CreativeWork } }
 
 paginate: 10
 paginate_path: /posts/:num/

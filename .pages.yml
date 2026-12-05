@@ -148,6 +148,10 @@ content:
           - name: caption
             label: Caption
             type: string
+          - name: focus
+            label: Thumbnail focus
+            type: string
+            description: Where to crop the thumbnail, e.g. "center 80%" for a subject near the bottom. Defaults to centre.
       - name: body
         label: Body
         type: rich-text
@@ -164,6 +168,10 @@ content:
         type: string
         required: true
         description: Shown in the browser tab.
+      - name: share_title
+        label: Link preview title
+        type: string
+        description: Title shown when the page is shared. Defaults to the tab title.
       - name: layout
         type: string
         hidden: true

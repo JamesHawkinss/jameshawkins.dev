@@ -1,5 +1,6 @@
 ---
 title: home
+share_title: james hawkins
 layout: home
 posts_heading: posts
 posts_limit: 5

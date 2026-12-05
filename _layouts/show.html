@@ -26,11 +26,11 @@ layout: default
   <div class="gallery">
     {%- for img in page.gallery %}
     <a href="{{ img.src }}" data-caption="{{ img.caption | escape }}">
-      <img src="{{ img.src }}" alt="{{ img.alt | default: page.title | escape }}" loading="lazy">
+      <img src="{{ img.src }}" alt="{{ img.alt | default: page.title | escape }}" {% if img.focus %} style="object-position: {{ img.focus }}"{% endif %} loading="lazy">
     </a>
     {%- endfor %}
     {%- if page.more_photos %}
-    <a class="gallery-more" href="{{ page.more_photos }}" target="_blank" rel="noopener">more photos{% if page.more_photos contains "flickr.com" %} on flickr{% endif %} →</a>
+    <a class="gallery-more" href="{{ page.more_photos }}" target="_blank" rel="noopener">more photos →</a>
     {%- endif %}
   </div>
 
