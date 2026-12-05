@@ -8,7 +8,7 @@ my homelab runs on a dell poweredge r720, and the front of the server has a smal
 
 ![the r720's front lcd showing "Jellyfin: 1 active"](/assets/img/posts/r720-jellyfin-lcd.jpg)
 
-the whole thing is [one python script](https://gist.github.com/JamesHawkinss/a3202fb0f955e2ac06ae50da15a25702){:target="_blank" rel="noopener"}.
+the whole thing is [one python script](https://gist.github.com/JamesHawkinss/a3202fb0f955e2ac06ae50da15a25702).
 
 ## counting streams
 

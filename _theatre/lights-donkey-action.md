@@ -40,4 +40,4 @@ lights! donkey! action! is babolin theatre's show based on cervantes' novel don 
 
 the show ran at paradise in augustines in edinburgh in august 2023, then came back for a return performance at robinson theatre, hills road, in september 2023.
 
-[watch the full show on youtube →](https://www.youtube.com/watch?v=1vpJpeKMsk4){:target="_blank" rel="noopener"}
+[watch the full show on youtube →](https://www.youtube.com/watch?v=1vpJpeKMsk4)
