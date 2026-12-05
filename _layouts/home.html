@@ -1,18 +1,20 @@
 ---
 layout: default
 ---
+<div class="section">
 {{ content }}
+</div>
 
-<h2 id="posts">{{ page.posts_heading | default: "posts" }}</h2>
+<h2 id="posts" class="lc">{{ page.posts_heading | default: "Posts" }}</h2>
 
 {% include post-list.html posts=site.posts limit=page.posts_limit %}
 
-<p><a href="/posts/">all posts →</a></p>
+<p><a class="lc" href="/posts/">All posts →</a></p>
 {%- if site.theatre.size > 0 %}
 
-<h2 id="theatre">{{ page.theatre_heading | default: "theatre" }}</h2>
+<h2 id="theatre" class="lc">{{ page.theatre_heading | default: "Theatre" }}</h2>
 
 {% include show-grid.html limit=page.theatre_limit %}
 
-<p><a href="/theatre/">all theatre →</a></p>
+<p><a class="lc" href="/theatre/">All theatre →</a></p>
 {%- endif %}

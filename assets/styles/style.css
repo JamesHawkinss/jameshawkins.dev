@@ -30,6 +30,9 @@ body {
 
 header nav { margin-bottom: 3rem; }
 
+/* lowercase styling for nav, section titles and links to them */
+header nav, .lc, .section > h1 { text-transform: lowercase; }
+
 a { color: var(--accent); text-decoration: underline dotted; text-underline-offset: 3px; }
 a:hover { color: var(--bright); }
 

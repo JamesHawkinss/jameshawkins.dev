@@ -1,16 +1,16 @@
 ---
-title: home
-share_title: james hawkins
+title: Home
+share_title: James Hawkins
 layout: home
-posts_heading: posts
+posts_heading: Posts
 posts_limit: 3
-theatre_heading: theatre
+theatre_heading: Theatre
 theatre_limit: 2
 ---
-# hello
+# Hello
 
-my name is james. i'm currently senior systems administrator at [shockbyte](https://shockbyte.com), a game server hosting company. i try to keep all our infrastructure online.
+My name is James. I'm currently a senior systems administrator at [Shockbyte](https://shockbyte.com), a game server hosting company. I try to keep all our infrastructure online.
 
-i have a keen interest in technical theatre. you can see some of my work in my [theatre portfolio](/theatre/).
+I have a keen interest in technical theatre. You can see some of my work in my [theatre portfolio](/theatre/).
 
-i also play the concertina, an irish folk instrument.
+I also play the concertina, an Irish folk instrument.

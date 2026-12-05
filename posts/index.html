@@ -1,16 +1,16 @@
 ---
-title: posts
+title: Posts
 ---
-<h1>posts</h1>
+<h1 class="lc">Posts</h1>
 
-<p class="muted">subscribe via <a href="/feed.xml">rss</a>.</p>
+<p class="muted">Subscribe via <a href="/feed.xml">RSS</a>.</p>
 
 {% include post-list.html posts=paginator.posts %}
 
 {%- if paginator.total_pages > 1 %}
 <p class="pager">
-  {%- if paginator.previous_page %}<a href="{{ paginator.previous_page_path }}">← newer</a>{% else %}<span class="muted">← newer</span>{% endif %}
-  <span class="muted">page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-  {%- if paginator.next_page %}<a href="{{ paginator.next_page_path }}">older →</a>{% else %}<span class="muted">older →</span>{% endif %}
+  {%- if paginator.previous_page %}<a href="{{ paginator.previous_page_path }}">← Newer</a>{% else %}<span class="muted">← Newer</span>{% endif %}
+  <span class="muted">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {%- if paginator.next_page %}<a href="{{ paginator.next_page_path }}">Older →</a>{% else %}<span class="muted">Older →</span>{% endif %}
 </p>
 {%- endif %}

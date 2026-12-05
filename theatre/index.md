@@ -1,8 +1,8 @@
 ---
-title: theatre
-description: portfolio of my theatre work
+title: Theatre
+description: Portfolio of my theatre work
 layout: theatre
 ---
-# theatre
+# Theatre
 
-portfolio of my theatre work.
+Portfolio of my theatre work.

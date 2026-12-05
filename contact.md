@@ -1,16 +1,16 @@
 ---
-title: contact
+title: Contact
 permalink: /contact/
 layout: contact
 links:
-  - label: email
+  - label: Email
     text: me@jameshawkins.dev
     url: mailto:me@jameshawkins.dev
-  - label: github
+  - label: GitHub
     text: JamesHawkinss
     url: https://github.com/JamesHawkinss
-  - label: linkedin
+  - label: LinkedIn
     text: jameshawkinss
     url: https://www.linkedin.com/in/jameshawkinss/
 ---
-# contact
+# Contact
