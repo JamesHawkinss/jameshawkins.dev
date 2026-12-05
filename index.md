@@ -9,7 +9,7 @@ theatre_limit: 2
 ---
 # hello
 
-my name is james. i'm currently senior systems administrator at [shockbyte](https://shockbyte.com){:target="_blank" rel="noopener"}, a game server hosting company. i work to ensure that everything stays online.
+my name is james. i'm currently senior systems administrator at [shockbyte](https://shockbyte.com), a game server hosting company. i work to ensure that everything stays online.
 
 i have a keen interest in technical theatre, including lighting design / programming and sound operation. you can see some of my work in my [theatre portfolio](/theatre/).
 
