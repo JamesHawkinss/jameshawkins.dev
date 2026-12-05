@@ -4,6 +4,8 @@ share_title: james hawkins
 layout: home
 posts_heading: posts
 posts_limit: 5
+theatre_heading: theatre
+theatre_limit: 2
 ---
 # hello
 

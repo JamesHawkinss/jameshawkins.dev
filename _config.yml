@@ -25,6 +25,7 @@ paginate: 10
 paginate_path: /posts/:num/
 
 plugins:
+  - jekyll-feed
   - jekyll-paginate
   - jekyll-seo-tag
   - jekyll-sitemap

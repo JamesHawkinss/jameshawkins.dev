@@ -8,3 +8,11 @@ layout: default
 {% include post-list.html posts=site.posts limit=page.posts_limit %}
 
 <p><a href="/posts/">all posts →</a></p>
+{%- if site.theatre.size > 0 %}
+
+<h2 id="theatre">{{ page.theatre_heading | default: "theatre" }}</h2>
+
+{% include show-grid.html limit=page.theatre_limit %}
+
+<p><a href="/theatre/">all theatre →</a></p>
+{%- endif %}

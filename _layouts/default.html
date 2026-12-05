@@ -22,6 +22,7 @@
   {%- assign seo = seo | replace: og_old, og_new | replace: tw_old, tw_new %}
   {%- endif %}
   {{ seo }}
+  {% feed_meta %}
   <meta name="theme-color" content="#26272b">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/logo.png">

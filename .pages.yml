@@ -192,6 +192,16 @@ content:
         default: 5
         options:
           min: 1
+      - name: theatre_heading
+        label: Theatre heading
+        type: string
+        default: theatre
+      - name: theatre_limit
+        label: Number of recent shows
+        type: number
+        default: 2
+        options:
+          min: 1
 
   - name: theatre-page
     label: Theatre page
