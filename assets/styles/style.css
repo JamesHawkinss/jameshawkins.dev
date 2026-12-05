@@ -78,8 +78,8 @@ article > h1 { margin-top: 1.5rem; }
 .show-title { color: var(--bright); margin-top: .5rem; }
 .show .muted { font-size: .9em; }
 
-.credits { list-style: none; padding: 0; }
-.credits .muted { display: inline-block; width: 10ch; }
+.credits { list-style: none; padding: 0; display: grid; grid-template-columns: max-content 1fr; column-gap: 3ch; }
+.credits li { display: contents; }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18ch), 1fr)); gap: .75rem; margin-top: 2rem; }
 .gallery a { display: block; }

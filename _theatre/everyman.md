@@ -1,6 +1,7 @@
 ---
 title: everyman
 year: 2024
+month: 6
 role: director & lighting design
 venue: robinson theatre, hills road
 more_photos: https://www.flickr.com/photos/126047754@N06/albums/72177720318196083/

@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{{ content }}
+
+<h2 id="posts">{{ page.posts_heading | default: "posts" }}</h2>
+
+{% include post-list.html posts=site.posts limit=page.posts_limit %}
+
+<p><a href="/posts/">all posts →</a></p>

@@ -3,6 +3,7 @@ media:
   input: assets/img
   output: /assets/img
   rename: safe
+  extensions: [jpg, jpeg, png, webp, svg]
 
 content:
   - name: posts
@@ -16,12 +17,21 @@ content:
       search: [title, description]
     fields:
       - name: title
+        label: Title
         type: string
         required: true
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+        description: Untick to save as a draft. Drafts stay hidden from the live site.
       - name: description
+        label: Description
         type: text
+        required: true
         description: Used for the meta description and social cards.
       - name: image
+        label: Social image
         type: image
         description: Social card image. Falls back to the site logo.
         options:
@@ -48,31 +58,77 @@ content:
         order: desc
     fields:
       - name: title
+        label: Title
         type: string
         required: true
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+        description: Untick to save as a draft. Drafts stay hidden from the live site.
       - name: year
+        label: Year
         type: number
+      - name: month
+        label: Month
+        type: number
+        description: 1 to 12. Optional; orders shows within a year.
+        options:
+          min: 1
+          max: 12
       - name: role
+        label: Role
         type: string
       - name: company
+        label: Company
         type: string
       - name: venue
+        label: Venue
         type: string
       - name: director
+        label: Director
         type: string
+      - name: credits
+        label: Other credits
+        type: object
+        description: Extra people to credit, e.g. set design, sound, stage manager.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{role}: {name}'
+        fields:
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: name
+            label: Name
+            type: string
+            required: true
       - name: photos_by
         label: Photos by
         type: string
+      - name: link
+        label: Link
+        type: string
+        description: Production or company page, shown in the credits.
+        pattern:
+          regex: '^https?://'
+          message: "Must start with http:// or https://"
       - name: more_photos
         label: More photos link
         type: string
         description: URL to a full album, shown as the last gallery tile.
+        pattern:
+          regex: '^https?://'
+          message: "Must start with http:// or https://"
       - name: image
         label: Cover image
         type: image
         options:
           path: assets/img/theatre
       - name: gallery
+        label: Gallery
         type: object
         list:
           collapsible:
@@ -90,9 +146,114 @@ content:
             type: string
             required: true
           - name: caption
+            label: Caption
             type: string
       - name: body
         label: Body
         type: rich-text
         options:
           format: markdown
+
+  - name: home
+    label: Home page
+    type: file
+    path: index.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Shown in the browser tab.
+      - name: layout
+        type: string
+        hidden: true
+        default: home
+      - name: body
+        label: Intro
+        type: rich-text
+        options:
+          format: markdown
+      - name: posts_heading
+        label: Posts heading
+        type: string
+        default: posts
+      - name: posts_limit
+        label: Number of recent posts
+        type: number
+        required: true
+        default: 5
+        options:
+          min: 1
+
+  - name: theatre-page
+    label: Theatre page
+    type: file
+    path: theatre/index.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Shown in the browser tab.
+      - name: description
+        label: Description
+        type: text
+        description: Used for the meta description and social cards.
+      - name: layout
+        type: string
+        hidden: true
+        default: theatre
+      - name: body
+        label: Intro
+        type: rich-text
+        description: Shown above the grid of shows.
+        options:
+          format: markdown
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: contact.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Shown in the browser tab.
+      - name: permalink
+        type: string
+        hidden: true
+        default: /contact/
+      - name: layout
+        type: string
+        hidden: true
+        default: contact
+      - name: body
+        label: Intro
+        type: rich-text
+        options:
+          format: markdown
+      - name: links
+        label: Links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+            description: Short grey label, for example "email".
+          - name: text
+            label: Text
+            type: string
+            description: Link text. Falls back to the URL.
+          - name: url
+            label: URL
+            type: string
+            required: true
+            pattern:
+              regex: '^(https?://|mailto:)'
+              message: "Must start with https://, http:// or mailto:"

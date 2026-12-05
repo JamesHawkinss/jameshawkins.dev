@@ -1,13 +1,12 @@
 ---
-title: theatre
-description: lighting design, programming and sound for theatre
+layout: default
 ---
-<h1>theatre</h1>
+{{ content }}
 
-<p>lighting design and programming, plus some sound operation. most recent first.</p>
-
-{%- assign shows = site.theatre | sort: "year" | reverse %}
+{%- assign years = site.theatre | group_by: "year" | sort: "name" | reverse %}
 <div class="shows">
+{%- for y in years %}
+{%- assign shows = y.items | sort: "month" | reverse %}
 {%- for show in shows %}
   <a class="show" href="{{ show.url }}">
     {%- if show.image and show.image != site.default_image %}
@@ -18,5 +17,6 @@ description: lighting design, programming and sound for theatre
     <span class="show-title">{{ show.title }}</span>
     <span class="muted">{{ show.year }} · {{ show.role }}</span>
   </a>
+{%- endfor %}
 {%- endfor %}
 </div>

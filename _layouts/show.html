@@ -9,9 +9,15 @@ layout: default
     {%- if page.role %}<li><span class="muted">role</span> {{ page.role }}</li>{% endif %}
     {%- if page.company %}<li><span class="muted">company</span> {{ page.company }}</li>{% endif %}
     {%- if page.venue %}<li><span class="muted">venue</span> {{ page.venue }}</li>{% endif %}
-    {%- if page.year %}<li><span class="muted">year</span> {{ page.year }}</li>{% endif %}
+    {%- if page.year %}
+    {%- assign months = "january,february,march,april,may,june,july,august,september,october,november,december" | split: "," %}
+    {%- assign m = page.month | minus: 1 %}
+    <li><span class="muted">date</span> {% if page.month %}{{ months[m] }} {% endif %}{{ page.year }}</li>
+    {%- endif %}
     {%- if page.director %}<li><span class="muted">director</span> {{ page.director }}</li>{% endif %}
+    {%- for c in page.credits %}<li><span class="muted">{{ c.role }}</span> {{ c.name }}</li>{% endfor %}
     {%- if page.photos_by %}<li><span class="muted">photos</span> {{ page.photos_by }}</li>{% endif %}
+    {%- if page.link %}<li><span class="muted">link</span> <a href="{{ page.link }}" target="_blank" rel="noopener">{{ page.link | split: "//" | last | split: "/" | first | remove_first: "www." }}</a></li>{% endif %}
   </ul>
 
 {{ content }}

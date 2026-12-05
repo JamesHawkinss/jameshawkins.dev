@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{{ content }}
+
+{%- if page.links %}
+<ul class="posts contact">
+{%- for link in page.links %}
+  <li><span class="muted">{{ link.label }}</span> <a href="{{ link.url }}">{{ link.text | default: link.url }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif %}
