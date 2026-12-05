@@ -1,0 +1,98 @@
+# Pages CMS config: https://pagescms.org/docs/configuration/
+media:
+  input: assets/img
+  output: /assets/img
+  rename: safe
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, description]
+      primary: title
+      search: [title, description]
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        description: Used for the meta description and social cards.
+      - name: image
+        type: image
+        description: Social card image. Falls back to the site logo.
+        options:
+          path: assets/img/posts
+      - name: body
+        label: Body
+        type: code
+        options:
+          format: markdown
+
+  - name: theatre
+    label: Theatre
+    type: collection
+    path: _theatre
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, year, role]
+      primary: title
+      sort: [year, title]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: year
+        type: number
+      - name: role
+        type: string
+      - name: company
+        type: string
+      - name: venue
+        type: string
+      - name: director
+        type: string
+      - name: photos_by
+        label: Photos by
+        type: string
+      - name: more_photos
+        label: More photos link
+        type: string
+        description: URL to a full album, shown as the last gallery tile.
+      - name: image
+        label: Cover image
+        type: image
+        options:
+          path: assets/img/theatre
+      - name: gallery
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {alt}'
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+            options:
+              path: assets/img/theatre
+          - name: alt
+            label: Alt text
+            type: string
+            required: true
+          - name: caption
+            type: string
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: markdown

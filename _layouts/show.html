@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<article>
+  <p><a href="/theatre/">← theatre</a></p>
+  <h1>{{ page.title }}</h1>
+
+  <ul class="credits">
+    {%- if page.role %}<li><span class="muted">role</span> {{ page.role }}</li>{% endif %}
+    {%- if page.company %}<li><span class="muted">company</span> {{ page.company }}</li>{% endif %}
+    {%- if page.venue %}<li><span class="muted">venue</span> {{ page.venue }}</li>{% endif %}
+    {%- if page.year %}<li><span class="muted">year</span> {{ page.year }}</li>{% endif %}
+    {%- if page.director %}<li><span class="muted">director</span> {{ page.director }}</li>{% endif %}
+    {%- if page.photos_by %}<li><span class="muted">photos</span> {{ page.photos_by }}</li>{% endif %}
+  </ul>
+
+{{ content }}
+
+  {%- if page.gallery %}
+  <div class="gallery">
+    {%- for img in page.gallery %}
+    <a href="{{ img.src }}" data-caption="{{ img.caption | escape }}">
+      <img src="{{ img.src }}" alt="{{ img.alt | default: page.title | escape }}" loading="lazy">
+    </a>
+    {%- endfor %}
+    {%- if page.more_photos %}
+    <a class="gallery-more" href="{{ page.more_photos }}" target="_blank" rel="noopener">more photos{% if page.more_photos contains "flickr.com" %} on flickr{% endif %} →</a>
+    {%- endif %}
+  </div>
+
+  <dialog class="lightbox" aria-label="photo viewer">
+    <img alt="">
+    <p class="muted lightbox-caption"></p>
+    <div class="lightbox-nav">
+      <button type="button" data-step="-1" aria-label="previous photo">←</button>
+      <span class="muted lightbox-count"></span>
+      <button type="button" data-step="1" aria-label="next photo">→</button>
+      <button type="button" data-close aria-label="close">close</button>
+    </div>
+  </dialog>
+  <script src="/assets/js/gallery.js" defer></script>
+  {%- endif %}
+</article>

@@ -1,0 +1,22 @@
+---
+title: theatre
+description: lighting design, programming and sound for theatre
+---
+<h1>theatre</h1>
+
+<p>lighting design and programming, plus some sound operation. most recent first.</p>
+
+{%- assign shows = site.theatre | sort: "year" | reverse %}
+<div class="shows">
+{%- for show in shows %}
+  <a class="show" href="{{ show.url }}">
+    {%- if show.image and show.image != site.default_image %}
+    <img src="{{ show.image }}" alt="{{ show.title }}" loading="lazy">
+    {%- else %}
+    <span class="show-placeholder" aria-hidden="true">{{ show.title }}</span>
+    {%- endif %}
+    <span class="show-title">{{ show.title }}</span>
+    <span class="muted">{{ show.year }} · {{ show.role }}</span>
+  </a>
+{%- endfor %}
+</div>

@@ -3,17 +3,25 @@ description: senior systems administrator @ shockbyte
 url: https://jameshawkins.dev
 author: james hawkins
 lang: en_GB
+default_image: /assets/img/logo.png   # keep in sync with defaults below
 twitter:
   card: summary
 permalink: /posts/:title/
 markdown: kramdown
 highlighter: rouge
 
+collections:
+  theatre:
+    output: true
+    permalink: /theatre/:name/
+
 defaults:
   - scope: { path: "" }
     values: { layout: default, image: /assets/img/logo.png }
   - scope: { type: posts }
     values: { layout: post }
+  - scope: { type: theatre }
+    values: { layout: show }
 
 paginate: 10
 paginate_path: /posts/:num/
